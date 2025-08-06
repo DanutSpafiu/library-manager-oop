@@ -1,102 +1,100 @@
 import java.util.ArrayList;
-class Masina {
-    private String mark;
-    private String model;
-    private int year;
-    private int kilometers;
-    private boolean diesel;
 
-    public String getMark() {
-        return mark;
+class Carte {
+    private String titlu;
+    private String autor;
+    private int an;
+    private int numarPagini;
+    private boolean disponibila;
+
+    public String getTitlu() {
+        return titlu;
     }
 
-    public void setMark(String mark) {
-        this.mark = mark;
+    public void setTitlu(String titlu) {
+        this.titlu = titlu;
     }
 
-    public String getModel() {
-        return model;
+    public String getAutor() {
+        return autor;
     }
 
-    public void setModel(String model) {
-        this.model = model;
+    public void setAutor(String autor) {
+        this.autor = autor;
     }
 
-    public int getKilometers() {
-        return kilometers;
+    public int getAn() {
+        return an;
     }
 
-    public void setKilometers(int kilometers) {
-        this.kilometers = kilometers;
+    public void setAn(int an) {
+        this.an = an;
     }
 
-    public boolean isDiesel() {
-        return diesel;
+    public int getNumarPagini() {
+        return numarPagini;
     }
 
-    public void setDiesel(boolean diesel) {
-        this.diesel = diesel;
+    public void setNumarPagini(int numarPagini) {
+        this.numarPagini = numarPagini;
     }
 
-    public int getYear() {
-        return year;
+    public boolean isDisponibila() {
+        return disponibila;
     }
 
-    public void setYear(int year) {
-        this.year = year;
+    public void setDisponibila(boolean disponibila) {
+        this.disponibila = disponibila;
     }
 
-    //constructor
-    public Masina (String mark, String model, int year, int kilometers, boolean diesel) {
-        this.mark = mark;
-        this.model = model;
-        this.year = year;
-        this.kilometers = kilometers;
-        this.diesel = diesel;
+    @Override
+    public String toString() {
+        return titlu + " de " + autor + " (" + an + "), " + numarPagini + " pagini, " +
+                (disponibila ? "disponibilă" : "împrumutată");
+    }
+    public Carte(String titlu, String autor, int an, int numarPagini,  boolean disponibila) {
+        this.titlu = titlu;
+        this.autor = autor;
+        this.an = an;
+        this.numarPagini = numarPagini;
+        this.disponibila = disponibila;
     }
 }
 
-class ParcAuto {
-    ArrayList<Masina> listaMasini = new ArrayList<>();
-    public ParcAuto() {
-        listaMasini.add(new Masina("Volkswagen", "Bora", 2001, 230000, true));
-        listaMasini.add(new Masina("Dacia", "Logan", 2010, 150000, false));
-        listaMasini.add(new Masina("BMW", "X5", 2015, 170000, true));
-    }
+class Biblioteca {
+    ArrayList<Carte> carti = new ArrayList<>();
 
-    public void afiseazaToateMasinile() {
-        for(Masina masina: listaMasini) {
-            System.out.println(masina.getMark() + " " + masina.getModel() + ", " + masina.getYear());
-        }
+    public void adaugaCarte(Carte carte) {
+        carti.add(carte);
     }
-    public void afiseazaMasiniDupa2005() {
-        for(Masina masina: listaMasini) {
-            if(masina.getYear() >= 2005) {
-                System.out.println(masina.getMark() + " " + masina.getModel());
+    public void afiseazaCartiDupa1900() {
+        for (Carte carte : carti) {
+            if (carte.getAn() >= 1900) {
+                System.out.println(carte);
             }
         }
     }
-    public void afiseazaMediaKilometri() {
-        int avg = 0;
-        int nr = 0;
-        for(Masina masina: listaMasini) {
-            avg +=  masina.getKilometers();
-            nr++;
+    public void afiseazaCarti() {
+        for(Carte carte : carti) {
+            System.out.println(carte);
         }
-        System.out.println("Average kilometri: " + avg/nr);
-
     }
+
 }
 
 class Demo {
     public static void main(String[] args) {
-        Masina m1 = new Masina("VW", "Bora", 2001, 270000, false);
-        ParcAuto p1 = new ParcAuto();
-        p1.afiseazaToateMasinile();
+    Biblioteca bi = new Biblioteca();
 
-        System.out.println("Masini dupa 2005: ");
-        p1.afiseazaMasiniDupa2005();
-        p1.afiseazaMediaKilometri();
+    Carte c1 = new Carte("Moara cu Noroc", "Ioan Slavici", 1881, 107, true);
+    Carte c2 = new Carte("Ion", "Liviu Rebreanu", 1920, 500, false);
+    Carte c3 = new Carte("Amintiri din copilărie", "Ion Creangă", 1880, 180, true);
 
+    bi.adaugaCarte(c1);
+    bi.adaugaCarte(c2);
+    bi.adaugaCarte(c3);
+
+    bi.afiseazaCarti();
+    bi.afiseazaCartiDupa1900();
     }
 }
